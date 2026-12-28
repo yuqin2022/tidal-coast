@@ -1,0 +1,14 @@
+Shark model: Quaternius (2021 distribution, Animated Fish Pack).
+Source: https://poly.pizza/m/AyHTK3zUSG
+Creator's pack: https://quaternius.com/packs/animatedfish.html
+Licensed CC0 1.0 Universal (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+Original source GLB: https://static.poly.pizza/d2d374ea-eb1d-4659-8cc7-816a83b82470.glb
+
+Adapted for this diorama: rest mesh oriented to face +X, normalised to unit body length,
+materials merged into vertex-coloured geometry, normals gently softened at coincident
+positions, grey-blue countershading and darker fin tips added. Original bone rig and
+animation removed; the diorama applies continuous procedural tail motion. Not a
+taxonomically exact model of a particular species; blacktip reef-shark-inspired
+appearance. No external runtime assets or texture downloads required.
+
+The fallback mesh is original artwork and has the same size, fins and swim motion.

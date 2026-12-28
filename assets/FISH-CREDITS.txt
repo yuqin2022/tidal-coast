@@ -1,0 +1,8 @@
+BarramundiFish (mesh and texture source)
+Creator: Microsoft for Everything, distributed via Khronos glTF Sample Assets.
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BarramundiFish
+License: CC0-1.0, https://creativecommons.org/publicdomain/zero/1.0/
+License annotations: https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/REUSE.toml
+Changes for the coastal diorama: original 2048×2048 base colour, packed occlusion/roughness/metal and normal PNG maps were resized and encoded into 768×768, 384×384 and 512×512 JPEGs. Opaque original material; base colour alpha is not used. Geometry/index arrays are unmodified. Scene code deforms the fish gently, rotates/resizes it and adjusts material for water. Input GLB 12,488,144 bytes; repacked GLB 384,992 bytes.
+
+The other two fish schools and shore crabs are original lightweight procedural artwork for this diorama.

@@ -1,0 +1,97 @@
+:root{--ink:#233d39;--soft:#526865;--line:rgba(47,78,72,.22);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);color-scheme:light}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#e7e7dc;-webkit-tap-highlight-color:transparent}#stage,#sea{position:absolute;inset:0;width:100%;height:100%;display:block}#sea{touch-action:none;outline:none;cursor:grab}#sea:active{cursor:grabbing}.hud,.quiet{z-index:2}header{position:fixed;left:clamp(20px,4.4vw,78px);top:clamp(20px,5.3vh,74px);pointer-events:none}.kicker,.plate{font:700 10px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.17em}.kicker{display:flex;align-items:center;gap:.7em;color:var(--soft)}.kicker b,.plate i{display:inline-block;width:22px;height:2px;background:#55897a}.kicker span{opacity:.45}h1{font:500 clamp(30px,3.2vw,58px)/1.23 "Songti SC","Noto Serif CJK SC",SimSun,Georgia,serif;letter-spacing:.07em;margin:10px 0 6px}h1 span{color:#6c8279}header p{font-size:13px;letter-spacing:.12em;color:var(--soft);margin:0}.plate{position:fixed;right:4.4vw;top:6vh;color:var(--soft);display:grid;grid-template-columns:auto auto;align-items:center;gap:5px 10px;pointer-events:none}.plate small{grid-column:2;font-size:9px;letter-spacing:.2em;opacity:.8}.plate i{width:12px}
+footer{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center}.hint{color:var(--soft);font-size:11px;letter-spacing:.1em;margin-bottom:9px;white-space:nowrap}.hint b{margin:0 7px;color:#739183}.touch{display:none}.tools{background:rgba(247,248,239,.9);box-shadow:0 3px 15px #263a2c12;border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;gap:1px;padding:4px;white-space:nowrap;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+button{color:var(--ink);font:500 12px/1.2 inherit;font-family:inherit;font-size:12px;cursor:pointer;-webkit-appearance:none;appearance:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #327c74;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}.tools button,.quiet{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;border-radius:10px;padding:11px 13px;line-height:1;min-height:38px}.tools button:hover,.quiet:hover{background:#dae6d8}.tools button[aria-pressed=true],.tools button[aria-expanded=true]{background:#d3e5da;color:#154f46}.rule{width:1px;height:19px;background:var(--line);margin:0 3px}button i{width:16px;height:16px;display:inline-block}button svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.quiet{position:fixed;right:clamp(12px,3vw,60px);bottom:max(21px,env(safe-area-inset-bottom));font-size:11px;color:var(--soft);background:#f3f3e980;border:1px solid var(--line)}.clean .hud{display:none!important}.clean .quiet{opacity:.45}.clean .quiet:hover,.clean .quiet:focus-visible{opacity:1}.notice{pointer-events:none;z-index:8;position:fixed;bottom:132px;left:50%;transform:translateX(-50%);background:#203e36ec;padding:9px 16px;border-radius:20px;color:#fff;font-size:12px;text-align:center;max-width:min(86vw,440px)}[hidden]{display:none!important}#panel{position:fixed;bottom:111px;left:50%;transform:translateX(-50%);width:min(300px,88vw);padding:19px 20px 15px;background:#f7f7eff7;border:1px solid var(--line);box-shadow:0 8px 35px #24493722;border-radius:14px;max-height:55vh;overflow:auto}#panel h2{font-family:Georgia,"Songti SC",SimSun,serif;font-weight:500;font-size:24px;margin:8px 0 0}#panel p{font-size:12px;line-height:1.75;color:var(--soft)}.slider-label{display:flex;justify-content:space-between;font-size:12px;margin-top:15px}.slider-label output{font-family:monospace}input[type=range]{width:100%;accent-color:#387a67;margin:8px 0 10px}details{border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--soft)}summary{cursor:pointer}a{color:#2c7366}.night{--ink:#183333;--soft:#3f5151}.failed .notice{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:10px}.failed footer,.failed .quiet,.failed #panel{display:none}.failed #sea{visibility:hidden}
+@media(max-width:690px){.plate{display:none}header{left:19px;top:max(20px,env(safe-area-inset-top))}h1{font-size:32px;margin:8px 0 5px}.kicker{font-size:9px}header p{font-size:12px}.tools button{padding:11px 9px;gap:4px}.quiet{top:max(15px,env(safe-area-inset-top));bottom:auto;right:12px}.quiet span{display:none}.hint{font-size:10px}footer{bottom:max(13px,env(safe-area-inset-bottom))}.notice{bottom:110px}#panel{bottom:92px}}@media(pointer:coarse){.touch{display:inline}.mouse{display:none}}@media(max-height:475px){header{top:11px;left:15px}header p,.hint,.plate{display:none}h1{font-size:23px}footer{bottom:6px}.tools button{min-height:30px;padding:7px 10px}.quiet{bottom:7px}#panel{bottom:51px}}
+
+/* Optional frame counter. Keep out of the scene until explicitly enabled. */
+#fps-hud{position:fixed;right:4.4vw;top:calc(6vh + 39px);display:flex;align-items:center;gap:9px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:rgba(247,248,239,.83);font:600 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.03em;pointer-events:none;color:var(--soft)}
+#fps-output{font-size:13px;font-weight:700;color:var(--ink);min-width:1.5em;text-align:right;font-variant-numeric:tabular-nums}
+.fps-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;margin:6px 0 13px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.fps-setting input{margin:0;width:18px;height:18px;accent-color:#387a67;cursor:pointer}.fps-setting input:focus-visible{outline:2px solid #327c74;outline-offset:2px}
+.failed #fps-hud{display:none}@media(max-width:690px){#fps-hud{top:max(106px,calc(env(safe-area-inset-top) + 92px));right:12px}}@media(max-height:475px) and (min-width:691px){#fps-hud{top:14px}}@media(max-height:475px) and (max-width:690px){#fps-hud{top:58px}}
+
+/* Responsive canvas and controls: honor the visible mobile viewport and
+   display cutouts, while leaving the desktop renderer's default unchanged. */
+html,body{height:100%;width:100%;overscroll-behavior:none}
+body{position:fixed;inset:0}
+#stage{height:100vh;height:100dvh;width:100%;overscroll-behavior:none}
+#sea{touch-action:none}
+.quality-setting{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
+#render-quality{min-width:90px;max-width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:#f5f6ed;color:var(--ink);font:inherit}
+#render-quality:focus-visible,#fullscreen-button:focus-visible{outline:2px solid #327c74;outline-offset:2px}
+.resolution-caption{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--soft);font-size:10px}
+#render-resolution{font:600 11px/1.5 ui-monospace,Consolas,monospace;white-space:nowrap;color:var(--ink)}
+.quality-setting small{grid-column:1/-1;color:var(--soft);font-size:10px;line-height:1.5;margin-bottom:3px}
+#fullscreen-button{width:100%;padding:10px 8px;background:#e1eadf;border:1px solid var(--line);border-radius:8px;margin:0 0 10px}
+#panel{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.mobile-viewer .touch{display:inline}.mobile-viewer .mouse{display:none}
+.mobile-viewer .tools button{min-height:44px}
+.mobile-viewer .quiet{min-height:44px;min-width:44px}
+.mobile-viewer .fps-setting{min-height:44px}
+.mobile-viewer #render-quality{min-height:44px;font-size:16px}
+.mobile-viewer #wind{min-height:40px;touch-action:pan-x}
+.mobile-viewer #fullscreen-button{min-height:44px}
+@media(max-width:690px){
+  header{left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top))}
+  header .kicker{max-width:calc(100vw - 80px);line-height:1.5}
+  h1{font-size:clamp(25px,7.7vw,32px);letter-spacing:.05em}
+  footer{width:min(385px,calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));bottom:max(11px,env(safe-area-inset-bottom))}
+  .hint{font-size:10px;margin-bottom:6px;letter-spacing:.04em}
+  .hint b{margin:0 4px}
+  .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px;padding:4px}
+  .tools button{padding:5px 2px;min-width:0;min-height:46px;flex-direction:column;gap:4px;font-size:10px}
+  .tools .rule{display:none}
+  .tools i{width:16px;height:16px}
+  .quiet{right:max(10px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));min-width:44px;min-height:44px}
+  #fps-hud{right:max(12px,env(safe-area-inset-right))}
+  #panel{width:min(335px,calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));
+    bottom:calc(max(11px,env(safe-area-inset-bottom)) + 78px);
+    max-height:min(56dvh,calc(100dvh - 106px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    padding:16px 17px 12px}
+  #panel h2{font-size:21px}
+  .notice{bottom:calc(max(11px,env(safe-area-inset-bottom)) + 90px)}
+}
+@media(max-height:475px){
+  .mobile-viewer header{left:max(16px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}
+  .mobile-viewer .quiet{right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));bottom:auto}
+  .mobile-viewer #fps-hud{right:max(12px,env(safe-area-inset-right));top:max(57px,calc(env(safe-area-inset-top) + 50px))}
+  .mobile-viewer footer{bottom:max(8px,env(safe-area-inset-bottom))}
+  .mobile-viewer #panel{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 55px);max-height:calc(100dvh - 70px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
+
+/* Third, independent night preset. UI never changes the canvas lighting:
+   actual moonlights and the WebGL background are selected together in JS. */
+.moonlight{--ink:#e2ecf4;--soft:#b8c9db;--line:rgba(173,198,221,.27);background:#06090e;color:var(--ink);color-scheme:dark}
+.moonlight .kicker b,.moonlight .plate i{background:#80a8b3}
+.moonlight h1{color:var(--ink)}
+.moonlight h1 span,.moonlight .hint b{color:#8eafbc}
+.moonlight .tools{background:rgba(18,29,41,.92);box-shadow:0 4px 20px #0005}
+.moonlight .tools button:hover,.moonlight .quiet:hover{background:#273a4c}
+.moonlight .tools button[aria-pressed=true],.moonlight .tools button[aria-expanded=true]{background:#2c4552;color:#e2f5f3}
+.moonlight .quiet,.moonlight #fps-hud{background:rgba(17,28,41,.83)}
+.moonlight #panel{background:rgba(18,28,40,.98);box-shadow:0 8px 36px #0007}
+.moonlight #render-quality,.moonlight #fullscreen-button{background:#223649;color:var(--ink)}
+.moonlight a{color:#9bd2dc}
+.moonlight button:focus-visible,.moonlight a:focus-visible,.moonlight summary:focus-visible,.moonlight #render-quality:focus-visible,.moonlight #fullscreen-button:focus-visible,.moonlight .fps-setting input:focus-visible{outline-color:#98d5db}
+.moonlight input[type=range],.moonlight .fps-setting input{accent-color:#8dc8c8}
+
+/* Dusk keeps the accepted controls, sizing and typography. Only text colors
+   that sit directly over the new gradient are adapted for contrast. */
+.night .mast,.night .plate{color:#202c38}
+.night .mast .kicker,.night .mast p{color:#202c38}
+.night .mast h1 span{color:#354353}
+.night footer .hint{color:#f4ece8;text-shadow:0 1px 2px #211c2b75;width:fit-content;margin-left:auto;margin-right:auto;background:rgba(39,31,45,.75);box-shadow:0 0 0 3px rgba(39,31,45,.75);border-radius:4px}
+.night footer .hint b{color:#eed8d3}
+
+/* Wave timing is independent of the existing wind/amplitude setting. */
+.speed-label{margin-top:9px}
+.speed-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.speed-row input[type=range]{min-width:0;margin:8px 0;touch-action:pan-x}
+#wave-speed-reset{padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:#f5f6ed;color:var(--ink);font-size:10px;white-space:nowrap;min-height:30px}
+#wave-speed-reset:hover{background:#dae6d8}
+.speed-note{display:block;color:var(--soft);font-size:10px;line-height:1.5;margin-bottom:12px}
+.mobile-viewer #wave-speed{min-height:40px}
+.mobile-viewer #wave-speed-reset{min-height:44px}
+.moonlight #wave-speed-reset{background:#223649}
+.moonlight #wave-speed-reset:hover{background:#2c4552}

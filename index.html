@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e7e7dc"><title>潮汐海岸 · v0.4.7</title><link rel="stylesheet" href="./style.css">
+</head><body>
+<main id="stage" aria-label="可以旋转、缩放和点按探索的微缩海岸"><canvas id="sea" aria-label="潮汐海岸立体剖面：拖动旋转，滚轮或双指缩放，点按景物探索。" tabindex="0"></canvas></main>
+<header class="mast hud"><div class="kicker"><b></b> LITTLE WORLDS <span>/</span> FIELD STUDY 01 · v0.4.7 潮汐水族箱</div><h1>一隅<span> · </span>潮汐海岸</h1><p>一块可以捧在手里的海。</p></header>
+<aside class="plate hud" aria-hidden="true"><i></i><span>COASTAL SECTION</span><small>28 × 28 M</small></aside>
+<aside id="fps-hud" class="hud" hidden aria-label="实时帧率"><span>FPS</span><output id="fps-output" for="fps-toggle" aria-live="off">采样中</output></aside>
+<div id="state" class="notice" role="status">正在布置海岸…</div>
+<footer class="hud"><div class="hint"><span>拖动环视</span><b>·</b><span class="mouse">滚轮缩放</span><span class="touch">双指缩放</span><b>·</b><span>点按景物探索</span></div>
+<div class="tools" role="toolbar" aria-label="观景控制">
+<button type="button" id="reset" title="回到初始视角 (R)"><i data-icon="home"></i><span>复位</span></button>
+<button type="button" id="pause" title="暂停或继续动画 (空格)" aria-pressed="false"><i data-icon="pause"></i><span>暂停</span></button>
+<button type="button" id="orbit" title="自动环视" aria-pressed="false"><i data-icon="orbit"></i><span>环视</span></button>
+<span class="rule"></span>
+<button type="button" id="light" title="当前日光，切换至黄昏" aria-label="当前日光，切换至黄昏"><i data-icon="sun"></i><span>日光</span></button>
+<button type="button" id="controls" aria-controls="panel" aria-expanded="false" title="风浪和作品说明"><i data-icon="sliders"></i><span>设置</span></button>
+</div></footer>
+<button type="button" id="hide" class="quiet" aria-pressed="false" title="隐藏 / 显示界面 (H)"><i data-icon="frame"></i><span>净览</span></button>
+<section id="panel" class="hud" hidden aria-label="观景设置"><div class="kicker"><b></b> FIELD NOTES</div><h2>潮汐水族箱</h2><p>28 × 28 米的微缩水族箱。海陆比例调整，海水、鱼群、鲨鱼和岸边景物构成一块可以细看和点按探索的小世界。</p>
+<div class="slider-label"><label for="wind">海面风浪</label><output id="windval" for="wind">55%</output></div><input type="range" min="0" max="100" value="55" step="1" id="wind">
+<div class="slider-label speed-label"><label for="wave-speed">海浪速度</label><output id="wave-speed-value" for="wave-speed">0.80×</output></div>
+<div class="speed-row"><input type="range" id="wave-speed" min="50" max="125" value="80" step="5" aria-describedby="wave-speed-note"><button type="button" id="wave-speed-reset" title="恢复海浪速度为0.80倍">恢复默认</button></div><small id="wave-speed-note" class="speed-note">仅调整海浪运动速度，不改变风浪幅度。</small>
+<div class="quality-setting"><label for="render-quality">渲染清晰度</label><select id="render-quality"><option value="auto" selected>自动</option><option value="clear">清晰</option><option value="fluid">流畅</option></select><div class="resolution-caption"><span id="render-device">自动识别设备</span><output id="render-resolution" for="render-quality"></output></div><small>全画面统一缩放，水下折射与画布同分辨率。</small></div>
+<label class="fps-setting" for="fps-toggle"><span>显示帧率</span><input type="checkbox" id="fps-toggle"></label>
+<button type="button" id="fullscreen-button" hidden>全屏观看</button>
+<details><summary>操作与制作说明</summary><p>鼠标或单指拖动旋转，滚轮或双指缩放；点按景物探索；轻点空闲水面制造扰动。R 复位、空格暂停、H 净览。</p><p>一隅 / 微缩景观实验 · Three.js · WebGL 2<br><a href="./credits.html" target="_blank" rel="noopener">查看素材与技术来源 ↗</a></p></details>
+</section>
+<noscript>请启用 JavaScript 来查看互动海岸。</noscript><script type="module" src="./app.js"></script></body></html>
