@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e7e7dc"><title>一隅 · 潮汐海岸 v0.5.6 潮汐水族箱</title><link rel="stylesheet" href="./style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e7e7dc"><title>一隅 · 潮汐海岸 v0.5.7 海岸入境</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./immersion.css">
 </head><body>
 <main id="stage" aria-label="可以旋转、缩放和点按探索的微缩海岸"><canvas id="sea" aria-label="潮汐海岸立体剖面：拖动旋转，滚轮或双指缩放，点按景物探索。" tabindex="0"></canvas></main>
-<header class="mast hud"><div class="kicker"><b></b> LITTLE WORLDS <span>/</span> FIELD STUDY 01 · v0.5.6 潮汐水族箱</div><h1>一隅<span> · </span>潮汐海岸</h1><p>一块可以捧在手里的海。</p></header>
+<header class="mast hud"><div class="kicker"><b></b> LITTLE WORLDS <span>/</span> FIELD STUDY 01 · v0.5.7 海岸入境</div><h1>一隅<span> · </span>潮汐海岸</h1><p>一块可以捧在手里的海。</p></header>
 <aside class="plate hud" aria-hidden="true"><i></i><span>COASTAL SECTION</span><small>28 × 28 M</small></aside>
 <aside id="fps-hud" class="hud" hidden aria-label="实时帧率"><span>FPS</span><output id="fps-output" for="fps-toggle" aria-live="off">采样中</output></aside>
 <div id="state" class="notice" role="status">正在布置海岸…</div>
@@ -25,6 +25,7 @@
 <label class="fps-setting" for="fps-toggle"><span>显示帧率</span><input type="checkbox" id="fps-toggle"></label>
 <button type="button" id="fullscreen-button" hidden>全屏观看</button>
 <details><summary>黄昏反光实验</summary><label class="fps-setting" for="dusk-reflection-experiment"><span>细碎反光（实验）</span><input type="checkbox" id="dusk-reflection-experiment" aria-describedby="dusk-reflection-note"></label><p id="dusk-reflection-note">仅在黄昏生效。默认保留柔和余晖；开启后尝试更接近日光的细碎反光，可随时关闭对比。</p></details>
-<details><summary>操作与制作说明</summary><p>鼠标或单指拖动旋转，滚轮或双指缩放；点按景物探索；轻点空闲水面制造扰动。R 复位、空格暂停、H 净览。</p><p>一隅 / 微缩景观实验 · Three.js · WebGL 2<br><a href="./credits.html" target="_blank" rel="noopener">查看素材与技术来源 ↗</a></p></details>
+<details><summary>操作与制作说明</summary><p>鼠标或单指拖动旋转，滚轮或双指缩放；点按景物探索；轻点空闲水面制造扰动。R 复位、空格暂停、H 净览。点击「入境」后选择沙滩或水面进入第一人称，支持漫步、坐看、漂流和贴地微观；Esc 或「回到微缩世界」返回。</p><p>一隅 / 微缩景观实验 · Three.js · WebGL 2<br><a href="./credits.html" target="_blank" rel="noopener">查看素材与技术来源 ↗</a></p></details>
+
 </section>
 <noscript>请启用 JavaScript 来查看互动海岸。</noscript><script type="module" src="./app.js"></script></body></html>

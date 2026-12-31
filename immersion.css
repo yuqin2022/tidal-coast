@@ -1,0 +1,76 @@
+/* Private first-person lab. Existing orbit geometry / panel styles untouched. */
+.tools .immersion-enter{color:var(--ink)}
+.immersion-picking #sea{cursor:crosshair}
+#immersion-placement{position:fixed;z-index:4;left:50%;bottom:max(100px,calc(env(safe-area-inset-bottom) + 91px));transform:translateX(-50%);max-width:calc(100% - 28px);width:max-content;padding:10px 15px;background:#163833e8;border:1px solid #dbebe84d;color:#f1f7ee;border-radius:9px;text-align:center;pointer-events:none;box-shadow:0 3px 18px #20312d24}
+#immersion-placement p{margin:5px 0 0;font-size:12px;line-height:1.55}
+.immersion-eyebrow{font:600 10px/1.45 ui-monospace,"PingFang SC",Consolas,monospace;letter-spacing:.10em;text-transform:uppercase}
+.immersion-inside header.hud,.immersion-inside .plate,.immersion-inside footer.hud,.immersion-inside #panel,.immersion-inside #hide{display:none!important}
+.immersion-inside #sea{cursor:grab;touch-action:none}
+.immersion-inside #sea:active{cursor:grabbing}
+#immersion-hud{position:fixed;inset:0;z-index:3;pointer-events:none;color:#eff8f3;display:flex;flex-direction:column;justify-content:space-between}
+.immersion-head{width:max-content;max-width:calc(100% - 28px);margin:max(16px,env(safe-area-inset-top)) 0 0 max(14px,env(safe-area-inset-left));text-shadow:0 1px 4px #081a22ab}
+.immersion-topbar{display:flex;gap:6px;pointer-events:auto}
+#immersion-hud button{color:inherit;min-height:44px;min-width:44px;padding:8px 12px;background:rgba(19,43,47,.83);border:1px solid #e6f6ec35;border-radius:8px;box-shadow:0 1px 8px #11232112;font-size:12px;white-space:nowrap;touch-action:manipulation}
+#immersion-hud button:hover,#immersion-hud button:focus-visible{background:#315d5b;outline-color:#92e0d0}
+#immersion-hud button[aria-pressed=true]{background:#d8efe5;color:#163d36;border-color:#effaf2}
+.immersion-topbar button:first-child{display:flex;align-items:center;gap:5px}
+.immersion-head .immersion-eyebrow{margin:7px 3px 0}
+.immersion-head .immersion-eyebrow b{color:#c9f8df}
+.immersion-message{font-size:12px;line-height:1.55;padding:0;margin:4px 3px 0;max-width:min(76vw,480px)}
+.immersion-message:not(:empty){padding:6px 9px;background:#163633b7;border-radius:6px}
+.immersion-lower{align-self:center;width:max-content;max-width:calc(100% - 16px);margin-bottom:max(14px,env(safe-area-inset-bottom));position:relative}
+.immersion-help{text-align:center;width:100%;font-size:11px;padding:0 2px 7px;text-shadow:0 1px 4px #00161f,0 0 9px #112225;color:#f2faf7}
+.immersion-bar{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:5px;background:#142e35a1;border:1px solid #d6ede636;border-radius:11px;box-shadow:0 5px 20px #092b2f30}
+.immersion-modes,.immersion-actions{display:flex;gap:4px}
+.immersion-actions{padding-left:5px;border-left:1px solid #e3f6ec3a}
+.immersion-joystick{position:fixed;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 105px);left:max(18px,env(safe-area-inset-left));width:100px;height:100px;border-radius:50%;border:1px solid #e6f5e983;background:#13333a70;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;place-items:center}
+.immersion-knob{width:34px;height:34px;border-radius:50%;background:#cfece5c4;border:1px solid #fff9;box-shadow:0 2px 6px #0e2e37a0;pointer-events:none}
+.j-direction{position:absolute;font-size:14px;opacity:.82;pointer-events:none}
+.j-up{top:4px}.j-down{bottom:4px}.j-left{left:6px;top:40px}.j-right{right:6px;top:40px}
+.immersion-inside #fps-hud{z-index:4;top:max(14px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:max-content}
+.immersion-inside:after{content:"";position:fixed;inset:0;z-index:6;background:#1b353a;pointer-events:none;opacity:0;animation:immersion-in .38s ease-out}
+@keyframes immersion-in{from{opacity:.85}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.immersion-inside:after{animation:none}}
+@media(max-width:690px){
+  .tools{grid-template-columns:repeat(6,minmax(44px,1fr))}
+  .tools .immersion-enter{padding:5px 2px;min-width:44px}
+  .immersion-bar{gap:3px;padding:4px}
+  #immersion-hud button{padding:7px 8px;font-size:11px}
+  .immersion-actions,.immersion-modes{gap:3px}
+  .immersion-actions{padding-left:3px}
+  .immersion-lower{max-width:calc(100% - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)))}
+  .immersion-help{font-size:10px}
+  .immersion-inside #fps-hud{top:calc(max(16px,env(safe-area-inset-top)) + 48px)}
+}
+@media(max-width:360px){
+  .tools{gap:1px;padding:3px}
+  .immersion-bar{display:grid;justify-items:stretch}
+  .immersion-actions{justify-content:center;padding:0;border-left:0}
+  .immersion-modes{justify-content:center}
+  .immersion-joystick{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 163px)}
+}
+@media(max-height:475px){
+  .immersion-head{margin-top:max(8px,env(safe-area-inset-top))}
+  .immersion-lower{margin-bottom:max(8px,env(safe-area-inset-bottom))}
+  #immersion-placement{bottom:max(70px,calc(env(safe-area-inset-bottom) + 61px))}
+  .immersion-joystick{width:82px;height:82px;left:max(17px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom))}
+  .immersion-knob{width:28px;height:28px}
+  .j-left,.j-right{top:31px}
+  #immersion-hud .immersion-help{padding-bottom:3px}
+}
+.failed #immersion-hud,.failed #immersion-placement{display:none!important}
+
+#immersion-placement small{display:block;margin-top:5px;font-size:10px;opacity:.79}
+#immersion-reticle{position:fixed;left:50%;top:50%;z-index:4;width:14px;height:14px;transform:translate(-50%,-50%);border:1px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #133c3b9e;pointer-events:none}
+#immersion-reticle:before,#immersion-reticle:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 1px #123735}
+#immersion-reticle:before{width:6px;height:1px}#immersion-reticle:after{width:1px;height:6px}
+@media(pointer:coarse){#immersion-placement small.mouse,#immersion-reticle{display:none}}
+.mobile-viewer #immersion-placement small.mouse,.mobile-viewer #immersion-reticle,.failed #immersion-reticle{display:none}
+/* Compact rotated phones: move the stick above the toolbar if the left
+   gutter isn't wide enough (including notched landscape screens). */
+@media(max-height:475px) and (max-width:600px){
+  .immersion-joystick{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 75px)}
+}
+@media(max-height:475px) and (max-width:360px){
+  .immersion-joystick{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 136px)}
+}
