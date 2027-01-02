@@ -95,3 +95,30 @@ body{position:fixed;inset:0}
 .mobile-viewer #wave-speed-reset{min-height:44px}
 .moonlight #wave-speed-reset{background:#223649}
 .moonlight #wave-speed-reset:hover{background:#2c4552}
+
+/* Lab-only settings. No additional canvas overlay or render target. */
+#oss-experiments .fps-setting{min-height:44px;padding:2px 0;margin:2px 0}.oss-actions{display:flex;gap:8px;margin:10px 0}.oss-actions button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}#oss-result{display:block;white-space:pre-line;font-size:11px;line-height:1.6;margin-bottom:9px}
+
+/* Compact settings: native details preserve keyboard and touch semantics.
+   All renderer controls retain their original IDs and values. */
+#panel>details {padding-top:0}
+#panel summary {min-height:44px;padding:8px 1px;display:flex;align-items:center;gap:8px;list-style:none;line-height:1.25;color:var(--ink);font-size:12px;font-weight:600}
+#panel summary::-webkit-details-marker {display:none}
+#panel summary::before {content:"";display:block;flex:0 0 7px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 3px 2px 1px}
+#panel details[open]>summary::before {transform:rotate(45deg)}
+#panel summary small {margin-left:auto;color:var(--soft);font-size:10px;font-weight:400;text-align:right}
+#panel .experiment-group {padding:0 0 0 10px;border-top:1px solid var(--line)}
+#panel .experiment-group summary {font-size:11px}
+#panel .experiment-group .fps-setting {padding:4px 0;line-height:1.35}
+#panel .experiment-group .fps-setting input {flex:none}
+#panel .oss-actions {margin:4px 0 8px}
+#panel>h2 {margin-bottom:6px}
+#panel .slider-label:first-of-type {margin-top:8px}
+#panel .speed-note {margin-bottom:7px}
+#panel .quality-setting {padding-top:8px}
+#panel .fps-setting {margin:3px 0 7px}
+#panel .fps-setting span {min-width:0}
+#panel>details>p {margin-top:0}
+#panel .experiment-group p {margin:2px 0 10px}
+
+#fix-optics-status{display:block;color:var(--soft);font-size:11px;line-height:1.5;padding-bottom:6px}

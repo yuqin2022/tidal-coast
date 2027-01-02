@@ -74,3 +74,56 @@
 @media(max-height:475px) and (max-width:360px){
   .immersion-joystick{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 136px)}
 }
+
+/* Dive controls stay apart from the mobile look/move areas; no new
+   fullscreen visual overlay is used for underwater rendering. */
+.immersion-depth-readout{display:inline-block;margin:6px 3px 0;padding:4px 8px;border:1px solid #bdece05c;border-radius:5px;font:600 11px/1.4 ui-monospace,Consolas,monospace;background:#123c42bb}
+.immersion-depth-actions{position:fixed;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 105px);right:max(12px,env(safe-area-inset-right));display:grid;gap:4px;pointer-events:auto}
+#immersion-hud .immersion-depth-actions button{min-width:62px;padding:7px 9px}
+#immersion-hud [hidden]{display:none!important}
+@media(max-width:550px){
+  .immersion-bar{display:grid;justify-items:stretch}
+  .immersion-actions{justify-content:center;padding:0;border-left:0}
+  .immersion-modes{justify-content:center}
+  .immersion-joystick,.immersion-depth-actions{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 163px)}
+}
+@media(max-width:360px){#immersion-hud .immersion-topbar button{padding:7px 8px}}
+@media(max-height:475px) and (min-width:701px){.immersion-depth-actions{bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(max-height:475px) and (min-width:551px) and (max-width:700px){.immersion-depth-actions,.immersion-joystick{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 75px)}}
+@media(max-height:475px) and (max-width:550px){.immersion-depth-actions,.immersion-joystick{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 136px)}}
+/* A short comfort fade across an instantaneous, safe medium switch.
+   The camera itself never traverses a frame with mismatched above-water
+   optics; reduced motion still disables transitions. */
+.immersion-inside.immersion-diving:after{animation:immersion-submerge .24s ease-out;background:#14454e}
+@keyframes immersion-submerge{from{opacity:.78}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.immersion-inside.immersion-diving:after{animation:none}}
+
+/* Opt-in first-person optics controls: separate small row, 44px targets. */
+/* A native disclosure keeps four experimental switches out of the way.
+   The fixed freeze button stays in the row, outside the disclosure. */
+.oss-pov-controls{margin-top:5px;display:flex;align-items:flex-start;gap:6px;pointer-events:none;width:max-content;max-width:100%}
+.oss-pov-controls>button,.oss-pov-experiments{pointer-events:auto}
+.oss-pov-experiments{border:0;padding:0;color:inherit;min-width:0}
+#immersion-hud .oss-pov-experiments summary{min-height:44px;width:max-content;max-width:100%;display:flex;align-items:center;gap:8px;list-style:none;padding:8px 12px;background:rgba(19,43,47,.83);border:1px solid #e6f6ec35;border-radius:8px;box-shadow:0 1px 8px #11232112;font-size:12px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.oss-pov-experiments summary::-webkit-details-marker{display:none}
+.oss-pov-experiments summary::after{content:"";display:block;flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-right:2px}
+.oss-pov-experiments[open]>summary::after{transform:rotate(45deg);margin-top:-3px}
+#immersion-hud .oss-pov-experiments summary:focus-visible,#immersion-hud .oss-pov-experiments summary:hover{background:#315d5b;outline-color:#92e0d0}
+.oss-pov-experiment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:4px;padding:3px;border:1px solid #e6f6ec35;border-radius:8px;background:rgba(19,43,47,.78);width:max-content;max-width:100%}
+#immersion-hud .oss-pov-experiment-grid button{min-width:44px;min-height:44px;padding:7px 9px;white-space:nowrap}
+@media(max-width:700px){
+  #immersion-hud .oss-pov-experiments summary{padding:7px 8px;font-size:11px}
+  #immersion-hud .oss-pov-experiment-grid button{padding:7px 8px}
+}
+@media(max-height:475px) and (min-width:551px){
+  .oss-pov-experiment-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-height:475px) and (max-width:550px){
+  .oss-pov-experiment-grid{margin-left:12px;max-width:calc(100% - 12px)}
+}
+.oss-pov-controls[hidden]{display:none!important}
+
+/* Underwater-specific A/B controls replace irrelevant air-only buttons while diving; keep short mobile layouts compact. */
+.oss-pov-controls [data-dive-only]{display:none}
+.immersion-diving .oss-pov-controls [data-dive-only]{display:block}
+.immersion-diving .oss-pov-controls [data-air-only]{display:none}
